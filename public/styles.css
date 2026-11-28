@@ -1,0 +1,161 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #29251f;
+  background: #f7f3e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+  width: min(900px, calc(100% - 32px));
+  margin: 32px auto;
+}
+
+.page-header,
+.panel,
+.landing-preview {
+  border-radius: 12px;
+}
+
+.page-header {
+  margin-bottom: 20px;
+  padding: 24px;
+  color: #fff;
+  background: #7a5428;
+}
+
+.page-header h1 {
+  margin: 4px 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.panel {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dfd7c7;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+}
+
+input,
+select,
+button {
+  min-height: 42px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #bbb2a1;
+  background: #fff;
+}
+
+button {
+  width: fit-content;
+  padding: 8px 14px;
+  border: 0;
+  color: #fff;
+  background: #9b6b33;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.status {
+  min-height: 24px;
+  color: #6a4a28;
+  font-weight: 700;
+}
+
+.text-card {
+  margin-top: 12px;
+  padding: 12px;
+  border-left: 4px solid #d69a48;
+  background: #fbf8f1;
+}
+
+.copy-button {
+  background: #4e6b58;
+}
+
+.image-preview {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border: 1px dashed #b9ad99;
+  background: #f7f4ed;
+  text-align: center;
+}
+
+.image-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 420px;
+  border-radius: 8px;
+}
+
+.landing-preview {
+  max-width: 520px;
+  margin: auto;
+  padding: 28px;
+  border: 1px solid #dfd7c7;
+  text-align: center;
+  background: #fffaf0;
+}
+
+.landing-brand {
+  color: #9b6b33;
+  font-weight: 700;
+}
+
+.landing-price {
+  margin: 12px 0;
+  color: #7a5428;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.offer-message {
+  min-height: 20px;
+}
+
+footer {
+  text-align: center;
+  color: #665e51;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 20px, 900px);
+    margin-top: 10px;
+  }
+
+  .page-header,
+  .panel,
+  .landing-preview {
+    border-radius: 8px;
+  }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vitrine Viva IA</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <p class="eyebrow">Aula prática de marketing digital</p>
+        <h1>Vitrine Viva IA</h1>
+        <p>Crie uma campanha fictícia e veja uma prévia antes de publicar em qualquer canal.</p>
+      </header>
+
+      <section class="panel" aria-labelledby="campaign-title">
+        <h2 id="campaign-title">Configurar campanha</h2>
+        <form id="campaign-form">
+          <label for="audience">Público-alvo</label>
+          <input
+            id="audience"
+            name="audience"
+            type="text"
+            value="Moradores da região que gostam de café e sobremesas"
+          />
+
+          <label for="tone">Tom da comunicação</label>
+          <select id="tone" name="tone">
+            <option value="acolhedor">Acolhedor</option>
+            <option value="festivo">Festivo</option>
+            <option value="direto">Direto</option>
+          </select>
+
+          <button id="generate-button" type="submit">Gerar campanha</button>
+        </form>
+      </section>
+
+      <p id="status-message" class="status" role="status" aria-live="polite"></p>
+
+      <section class="panel" aria-labelledby="texts-title">
+        <h2 id="texts-title">Textos da campanha</h2>
+        <div class="text-card">
+          <h3>Título</h3>
+          <p id="text-title">O bolo de fubá mais gostoso da semana está no Café Ipê.</p>
+          <button class="copy-button" type="button" data-copy-target="text-title">Copiar título</button>
+        </div>
+        <div class="text-card">
+          <h3>Texto principal</h3>
+          <p id="text-body">
+            Saboreie uma fatia de bolo de fubá por R$ 12 no Café Ipê. Oferta fictícia válida até domingo,
+            enquanto houver disponibilidade.
+          </p>
+          <button class="copy-button" type="button" data-copy-target="text-body">Copiar texto</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="image-title">
+        <h2 id="image-title">Imagem da campanha</h2>
+        <div class="image-preview" id="image-preview">
+          <p>Gere a campanha para solicitar uma imagem ao modelo configurado.</p>
+        </div>
+        <button id="download-image" type="button" disabled>Baixar imagem</button>
+      </section>
+
+      <section class="panel" aria-labelledby="landing-title">
+        <h2 id="landing-title">Prévia da landing page</h2>
+        <article class="landing-preview">
+          <p class="landing-brand">Café Ipê</p>
+          <h3>Bolo de fubá em fatias</h3>
+          <p class="landing-price">R$ 12</p>
+          <p>Oferta fictícia válida até domingo, enquanto houver disponibilidade.</p>
+          <button id="offer-details" type="button">Ver detalhes da oferta fictícia</button>
+          <p id="offer-message" class="offer-message" aria-live="polite"></p>
+        </article>
+      </section>
+
+      <footer>
+        <p>Conteúdo didático fictício. Esta versão não publica nem agenda conteúdo.</p>
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
