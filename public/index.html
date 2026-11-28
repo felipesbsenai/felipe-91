@@ -3,83 +3,333 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vitrine Viva IA</title>
+    <meta
+      name="description"
+      content="Uma atividade guiada para transformar um briefing em uma campanha fictícia para revisar."
+    />
+    <meta name="theme-color" content="#f5f0e6" />
+    <title>Vitrine Viva IA — campanha para revisar</title>
     <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
   </head>
   <body>
-    <main class="container">
-      <header class="page-header">
-        <p class="eyebrow">Aula prática de marketing digital</p>
-        <h1>Vitrine Viva IA</h1>
-        <p>Crie uma campanha fictícia e veja uma prévia antes de publicar em qualquer canal.</p>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#inicio" aria-label="Vitrine Viva IA, início">
+          <span class="brand-mark" aria-hidden="true">v</span>
+          <span>Vitrine Viva <span class="brand-ai">IA</span></span>
+        </a>
+        <span class="header-note">Laboratório de ideias</span>
       </header>
 
-      <section class="panel" aria-labelledby="campaign-title">
-        <h2 id="campaign-title">Configurar campanha</h2>
-        <form id="campaign-form">
-          <label for="audience">Público-alvo</label>
-          <input
-            id="audience"
-            name="audience"
-            type="text"
-            value="Moradores da região que gostam de café e sobremesas"
-          />
+      <main id="inicio">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Sua oficina de campanha</p>
+            <h1 id="page-title">Transforme um briefing em uma campanha pronta para revisar</h1>
+            <p class="hero-intro">
+              Conte o que você sabe sobre a oferta. A IA ajuda a organizar as ideias; você continua
+              no comando.
+            </p>
+            <p class="review-reminder">
+              <span aria-hidden="true">✳</span>
+              A IA sugere; você confere os fatos antes de usar
+            </p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="art-sun"></span>
+            <span class="art-leaf art-leaf-one"></span>
+            <span class="art-leaf art-leaf-two"></span>
+            <span class="art-cup"><span></span></span>
+            <span class="art-spark art-spark-one">✳</span>
+            <span class="art-spark art-spark-two">✦</span>
+            <span class="art-caption">ideia<br />em preparo</span>
+          </div>
+        </section>
 
-          <label for="tone">Tom da comunicação</label>
-          <select id="tone" name="tone">
-            <option value="acolhedor">Acolhedor</option>
-            <option value="festivo">Festivo</option>
-            <option value="direto">Direto</option>
-          </select>
+        <section class="work-area" aria-label="Montar e revisar campanha">
+          <div class="workspace-column">
+            <section class="panel briefing-panel" aria-labelledby="briefing-title">
+              <div class="section-heading">
+                <div>
+                  <p class="step-label">01 / Ponto de partida</p>
+                  <h2 id="briefing-title">Seu briefing</h2>
+                </div>
+                <span class="heading-icon" aria-hidden="true">✎</span>
+              </div>
+              <p class="section-description">
+                Preencha com as informações que você conhece. Campos marcados com * são obrigatórios.
+              </p>
 
-          <button id="generate-button" type="submit">Gerar campanha</button>
-        </form>
-      </section>
+              <form id="briefing-form">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="business-name">Nome do negócio <span>*</span></label>
+                    <input
+                      id="business-name"
+                      name="businessName"
+                      type="text"
+                      maxlength="100"
+                      autocomplete="organization"
+                      placeholder="Ex.: Café da Praça"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="product">Produto ou serviço <span>*</span></label>
+                    <input
+                      id="product"
+                      name="product"
+                      type="text"
+                      maxlength="120"
+                      placeholder="Ex.: bolo caseiro em fatias"
+                      required
+                    />
+                  </div>
+                </div>
 
-      <p id="status-message" class="status" role="status" aria-live="polite"></p>
+                <div class="field">
+                  <label for="description">O que você sabe sobre o produto? <span>*</span></label>
+                  <textarea
+                    id="description"
+                    name="description"
+                    rows="3"
+                    maxlength="600"
+                    placeholder="Descreva apenas características confirmadas."
+                    required
+                  ></textarea>
+                  <span class="field-hint">Use informações verdadeiras e evite promessas sem confirmação.</span>
+                </div>
 
-      <section class="panel" aria-labelledby="texts-title">
-        <h2 id="texts-title">Textos da campanha</h2>
-        <div class="text-card">
-          <h3>Título</h3>
-          <p id="text-title">O bolo de fubá mais gostoso da semana está no Café Ipê.</p>
-          <button class="copy-button" type="button" data-copy-target="text-title">Copiar título</button>
-        </div>
-        <div class="text-card">
-          <h3>Texto principal</h3>
-          <p id="text-body">
-            Saboreie uma fatia de bolo de fubá por R$ 12 no Café Ipê. Oferta fictícia válida até domingo,
-            enquanto houver disponibilidade.
-          </p>
-          <button class="copy-button" type="button" data-copy-target="text-body">Copiar texto</button>
-        </div>
-      </section>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="price">Preço <span>*</span></label>
+                    <input
+                      id="price"
+                      name="price"
+                      type="text"
+                      maxlength="80"
+                      placeholder="Ex.: R$ 12 por unidade"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="validity">Validade ou condição <span>*</span></label>
+                    <input
+                      id="validity"
+                      name="validity"
+                      type="text"
+                      maxlength="160"
+                      placeholder="Ex.: até domingo, enquanto houver"
+                      required
+                    />
+                  </div>
+                </div>
 
-      <section class="panel" aria-labelledby="image-title">
-        <h2 id="image-title">Imagem da campanha</h2>
-        <div class="image-preview" id="image-preview">
-          <p>Gere a campanha para solicitar uma imagem ao modelo configurado.</p>
-        </div>
-        <button id="download-image" type="button" disabled>Baixar imagem</button>
-      </section>
+                <div class="field">
+                  <label for="audience">Para quem é a oferta? <span>*</span></label>
+                  <input
+                    id="audience"
+                    name="audience"
+                    type="text"
+                    maxlength="200"
+                    placeholder="Ex.: pessoas que moram por perto"
+                    required
+                  />
+                </div>
 
-      <section class="panel" aria-labelledby="landing-title">
-        <h2 id="landing-title">Prévia da landing page</h2>
-        <article class="landing-preview">
-          <p class="landing-brand">Café Ipê</p>
-          <h3>Bolo de fubá em fatias</h3>
-          <p class="landing-price">R$ 12</p>
-          <p>Oferta fictícia válida até domingo, enquanto houver disponibilidade.</p>
-          <button id="offer-details" type="button">Ver detalhes da oferta fictícia</button>
-          <p id="offer-message" class="offer-message" aria-live="polite"></p>
-        </article>
-      </section>
+                <div class="form-grid form-grid-bottom">
+                  <div class="field">
+                    <label for="tone">Tom da comunicação <span>*</span></label>
+                    <input
+                      id="tone"
+                      name="tone"
+                      type="text"
+                      maxlength="60"
+                      placeholder="Ex.: acolhedor e simples"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="restrictions">O que não devemos afirmar? <span>*</span></label>
+                    <textarea
+                      id="restrictions"
+                      name="restrictions"
+                      rows="2"
+                      maxlength="600"
+                      placeholder="Ex.: não afirmar que é sem glúten"
+                      required
+                    ></textarea>
+                  </div>
+                </div>
 
-      <footer>
-        <p>Conteúdo didático fictício. Esta versão não publica nem agenda conteúdo.</p>
+                <div class="form-actions">
+                  <button class="button button-outline" id="example-button" type="button">
+                    <span aria-hidden="true">✦</span> Usar exemplo Café Ipê
+                  </button>
+                  <button class="button button-primary" id="generate-text-button" type="submit">
+                    <span class="button-label">Criar textos</span>
+                    <span class="button-arrow" aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel results-panel" aria-labelledby="results-title">
+              <div class="section-heading">
+                <div>
+                  <p class="step-label">02 / Ideias para revisar</p>
+                  <h2 id="results-title">Rascunhos da campanha</h2>
+                </div>
+                <span class="heading-icon heading-icon-green" aria-hidden="true">✳</span>
+              </div>
+              <p class="section-description">
+                Gere os textos para revelar os rascunhos. Leia tudo e ajuste o que precisar.
+              </p>
+
+              <div class="empty-state" id="results-empty">
+                <span class="empty-state-icon" aria-hidden="true">✎</span>
+                <p>Seu próximo rascunho começa com o briefing.</p>
+                <span>Preencha os campos e escolha “Criar textos”.</span>
+              </div>
+
+              <div class="results-list" id="results-list" hidden>
+                <article class="result-card result-concept">
+                  <div class="result-topline">
+                    <h3>Ângulo da campanha</h3>
+                    <span class="result-tag">CONCEITO</span>
+                  </div>
+                  <p class="result-copy" id="result-concept"></p>
+                  <button class="copy-button" type="button" data-copy-target="result-concept">
+                    Copiar <span aria-hidden="true">↗</span>
+                  </button>
+                </article>
+
+                <article class="result-card">
+                  <div class="result-topline">
+                    <h3>Chamada principal</h3>
+                    <span class="result-tag">HEADLINE</span>
+                  </div>
+                  <p class="result-copy" id="result-headline"></p>
+                  <button class="copy-button" type="button" data-copy-target="result-headline">
+                    Copiar <span aria-hidden="true">↗</span>
+                  </button>
+                </article>
+
+                <article class="result-card">
+                  <div class="result-topline">
+                    <h3>Legenda social</h3>
+                    <span class="result-tag">LEGENDA</span>
+                  </div>
+                  <p class="result-copy" id="result-caption"></p>
+                  <button class="copy-button" type="button" data-copy-target="result-caption">
+                    Copiar <span aria-hidden="true">↗</span>
+                  </button>
+                </article>
+
+                <article class="result-card">
+                  <div class="result-topline">
+                    <h3>Texto para story</h3>
+                    <span class="result-tag">STORY</span>
+                  </div>
+                  <p class="result-copy" id="result-story"></p>
+                  <button class="copy-button" type="button" data-copy-target="result-story">
+                    Copiar <span aria-hidden="true">↗</span>
+                  </button>
+                </article>
+
+                <article class="result-card">
+                  <div class="result-topline">
+                    <h3>Resumo da landing page</h3>
+                    <span class="result-tag">PÁGINA</span>
+                  </div>
+                  <p class="result-copy" id="result-landing"></p>
+                  <button class="copy-button" type="button" data-copy-target="result-landing">
+                    Copiar <span aria-hidden="true">↗</span>
+                  </button>
+                </article>
+
+                <details class="visual-prompt-details">
+                  <summary>Ver descrição visual enviada para a imagem</summary>
+                  <p class="result-copy" id="result-visual-prompt"></p>
+                </details>
+              </div>
+            </section>
+          </div>
+
+          <aside class="preview-column" aria-label="Prévia da campanha">
+            <section class="panel image-panel" aria-labelledby="image-title">
+              <div class="section-heading">
+                <div>
+                  <p class="step-label">03 / Outra forma de contar</p>
+                  <h2 id="image-title">Imagem da campanha</h2>
+                </div>
+                <span class="heading-icon heading-icon-image" aria-hidden="true">▧</span>
+              </div>
+              <p class="section-description">
+                Primeiro crie os textos. Depois, use a descrição visual para gerar uma imagem.
+              </p>
+              <div class="generated-image" id="image-area">
+                <div class="image-placeholder" id="image-placeholder">
+                  <span class="placeholder-sun" aria-hidden="true">✳</span>
+                  <p>Sua imagem aparece aqui</p>
+                  <span>Uma ideia visual ainda por revelar</span>
+                </div>
+                <img id="generated-image" alt="Imagem gerada para a campanha fictícia" hidden />
+              </div>
+              <div class="image-actions">
+                <button class="button button-primary button-image" id="generate-image-button" type="button" disabled>
+                  <span class="button-label">Gerar imagem</span>
+                  <span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button class="button button-outline button-download" id="download-image-button" type="button" disabled>
+                  Baixar imagem <span aria-hidden="true">↓</span>
+                </button>
+              </div>
+              <p class="image-help" id="image-help">A descrição visual fica disponível após criar os textos.</p>
+            </section>
+
+            <section class="panel landing-panel" aria-labelledby="landing-title">
+              <div class="section-heading">
+                <div>
+                  <p class="step-label">04 / Como pode ficar</p>
+                  <h2 id="landing-title">Prévia da página</h2>
+                </div>
+                <span class="preview-label">PRÉVIA</span>
+              </div>
+              <div class="landing-card">
+                <div class="landing-image" id="landing-image">
+                  <span class="landing-image-flower" aria-hidden="true">✳</span>
+                  <span class="landing-image-caption">um convite para fazer uma pausa</span>
+                </div>
+                <div class="landing-card-content">
+                  <p class="landing-business" id="landing-business">Seu negócio</p>
+                  <p class="offer-status"><span aria-hidden="true">●</span> Oferta informada no briefing</p>
+                  <h3 id="landing-product">Seu produto ou serviço</h3>
+                  <p class="landing-description" id="landing-description">
+                    A prévia será atualizada com as informações do seu briefing.
+                  </p>
+                  <p class="landing-price" id="landing-price">Preço a confirmar</p>
+                  <p class="landing-validity" id="landing-validity"></p>
+                  <button class="button button-cta" id="offer-details-button" type="button">
+                    Ver detalhes da oferta fictícia
+                  </button>
+                  <p class="cta-note" id="cta-note">
+                    Botão demonstrativo: não abre links nem serviços externos.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span class="footer-flower" aria-hidden="true">✳</span>
+        <p>Projeto didático. O Café Ipê e a oferta são fictícios. Revise todos os dados antes de usar qualquer conteúdo.</p>
       </footer>
-    </main>
+    </div>
 
-    <script src="./app.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>

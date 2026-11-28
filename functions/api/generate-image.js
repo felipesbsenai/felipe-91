@@ -1,40 +1,89 @@
+const MAX_REQUEST_SIZE = 4_000;
+const MAX_PROMPT_LENGTH = 2_048;
+
+function jsonError(message, status) {
+  return Response.json({ error: message }, { status });
+}
+
 export async function onRequestPost(context) {
   const model = context.env.IMAGE_MODEL;
 
   if (!model) {
-    return Response.json(
-      { error: "IMAGE_MODEL não está configurado no ambiente." },
-      { status: 503 },
-    );
+    return jsonError("O modelo de imagem não está configurado.", 503);
   }
 
   if (!context.env.AI) {
-    return Response.json(
-      { error: "Binding AI não está disponível." },
-      { status: 503 },
-    );
+    return jsonError("O serviço de geração de imagem não está disponível.", 503);
+  }
+
+  const contentType = context.request.headers.get("content-type") || "";
+
+  if (contentType.split(";")[0].trim().toLowerCase() !== "application/json") {
+    return jsonError("Envie os dados no formato JSON.", 415);
+  }
+
+  const rawBody = await context.request.text();
+
+  if (rawBody.length > MAX_REQUEST_SIZE) {
+    return jsonError("Os dados enviados são muito grandes.", 413);
   }
 
   let body;
 
   try {
-    body = await context.request.json();
-  } catch (error) {
-    return Response.json({ error: "Corpo JSON inválido." }, { status: 400 });
+    body = JSON.parse(rawBody);
+  } catch {
+    return jsonError("O corpo da requisição não contém JSON válido.", 400);
   }
 
-  const audience = typeof body.audience === "string" ? body.audience.trim().slice(0, 200) : "";
-
-  if (!audience) {
-    return Response.json({ error: "Informe o público-alvo." }, { status: 400 });
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return jsonError("Envie um objeto JSON com a descrição visual.", 400);
   }
 
-  // O formato deste modelo deve seguir a documentação oficial atual antes da implementação.
-  return Response.json(
-    {
-      error:
-        "Endpoint preparado. Confira o formato oficial do modelo de imagem e configure IMAGE_MODEL antes de ativar a chamada a context.env.AI.",
-    },
-    { status: 501 },
-  );
+  if (typeof body.prompt !== "string" || !body.prompt.trim()) {
+    return jsonError("Informe a descrição visual da imagem.", 400);
+  }
+
+  const prompt = body.prompt.trim();
+
+  if (prompt.length > MAX_PROMPT_LENGTH) {
+    return jsonError(
+      `A descrição visual deve ter no máximo ${MAX_PROMPT_LENGTH} caracteres.`,
+      400,
+    );
+  }
+
+  let modelResult;
+
+  try {
+    modelResult = await context.env.AI.run(model, { prompt });
+  } catch {
+    return jsonError(
+      "Não foi possível gerar a imagem. Tente novamente mais tarde; a cota do serviço pode ter sido atingida.",
+      502,
+    );
+  }
+
+  if (typeof modelResult?.image !== "string" || !modelResult.image) {
+    return jsonError(
+      "Não foi possível gerar a imagem. Tente novamente mais tarde; a cota do serviço pode ter sido atingida.",
+      502,
+    );
+  }
+
+  try {
+    const binaryString = atob(modelResult.image);
+    const imageBytes = Uint8Array.from(binaryString, (character) => character.charCodeAt(0));
+
+    return new Response(imageBytes, {
+      headers: {
+        "Content-Type": "image/jpeg",
+      },
+    });
+  } catch {
+    return jsonError(
+      "Não foi possível processar a imagem gerada. Tente novamente mais tarde; a cota do serviço pode ter sido atingida.",
+      502,
+    );
+  }
 }
